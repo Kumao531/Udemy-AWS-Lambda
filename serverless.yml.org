@@ -1,0 +1,14 @@
+service: serverless-simple-http-endpoint
+frameworkVersion: '4'
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+
+functions:
+  currentTime:
+    handler: handler.endpoint
+    events:
+      - httpApi:
+          path: /time
+          method: get
